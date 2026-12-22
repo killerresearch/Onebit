@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="ONEBIT MAXI — 555 one-bit Bitcoin maxi creatures inscribed on Bitcoin. No roadmap. No promises. Just maxi.">
+<link rel="icon" href="data:,">
+<title>ONEBIT MAXI — 555 1-Bit Creatures on Bitcoin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --panel:#0a0a0a; --panel2:#111; --ink:#fff; --dim:#a8a8a8; --faint:#666;
+  --line:#2a2a2a; --orange:#f7931a; --orange2:#ffb347;
+  --disp:"VT323",monospace; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:16px;line-height:1.65;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{image-rendering:pixelated;display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--orange);color:#000}
+#rain{position:fixed;inset:0;z-index:0;opacity:.14;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:84px 0 20px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:.95;margin:0;text-transform:uppercase}
+h2{font-size:clamp(44px,7vw,76px);letter-spacing:1px}
+h2 .o{color:var(--orange)}
+.kicker{color:var(--orange);font-size:13px;letter-spacing:3px;text-transform:uppercase;margin:0 0 10px}
+.lede{color:var(--dim);max-width:720px;font-size:17px}
+.lede b{color:#fff}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);border-bottom:2px solid #fff}
+.nav-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--disp);font-size:30px;letter-spacing:1px;min-height:44px}
+.brand img{width:40px;height:40px;border:2px solid #fff}
+.brand span{color:var(--orange)}
+.nav-links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav-links a{text-decoration:none;font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:12px 10px;color:var(--dim)}
+.nav-links a:hover{color:#000;background:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#000;font-weight:700;text-decoration:none;
+  padding:16px 26px;border:3px solid var(--orange);font-size:15px;letter-spacing:1px;text-transform:uppercase;min-height:52px;
+  box-shadow:6px 6px 0 #fff;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 #fff}
+.btn.ghost{background:#000;color:#fff;border-color:#fff;box-shadow:6px 6px 0 var(--orange)}
+.btn.ghost:hover{box-shadow:3px 3px 0 var(--orange)}
+.nav-links a.nav-cta{color:#000}.nav-cta{padding:10px 16px;min-height:44px;box-shadow:4px 4px 0 #fff;font-size:13px}
+@media(max-width:760px){.nav-links a:not(.nav-cta){display:none}.brand{font-size:20px;gap:7px;letter-spacing:0;white-space:nowrap}.brand img{width:32px;height:32px}.nav-cta{padding:9px 10px;font-size:11px;box-shadow:3px 3px 0 #fff}.nav-in{padding:10px 14px;gap:10px}}
+
+/* hero */
+.hero{padding:56px 0 0;text-align:center}
+.hero .pre{color:var(--dim);letter-spacing:4px;font-size:13px;text-transform:uppercase}
+.hero .pre b{color:var(--orange)}
+.hero h1{font-size:clamp(72px,15vw,190px);letter-spacing:2px;margin:6px 0 0;text-shadow:6px 6px 0 #222}
+.hero h1 .o{color:var(--orange);text-shadow:6px 6px 0 #3a2403}
+.hero .tag{font-family:var(--disp);font-size:clamp(24px,4.4vw,38px);color:#fff;margin:10px 0 4px}
+.hero .tag i{color:var(--orange);font-style:normal}
+.cursor{display:inline-block;width:.55em;height:1em;background:var(--orange);vertical-align:-.12em;margin-left:6px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-img{margin:34px auto 0;border:3px solid #fff;box-shadow:10px 10px 0 var(--orange);max-width:920px;width:100%}
+.hero-ctas{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid #fff;margin-top:48px;background:#000}
+.stat{padding:22px 12px;border-right:2px solid var(--line);text-align:center}
+.stat:last-child{border-right:0}
+.stat .n{font-family:var(--disp);font-size:clamp(38px,6vw,58px);line-height:1;color:#fff}
+.stat .n em{color:var(--orange);font-style:normal}
+.stat .l{color:var(--dim);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-top:6px}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(1),.stat:nth-child(2){border-bottom:2px solid var(--line)}}
+
+/* marquee */
+.marquee{margin-top:64px;background:#fff;color:#000;overflow:hidden;border-top:3px solid var(--orange);border-bottom:3px solid var(--orange);transform:rotate(-1deg) scale(1.02)}
+.marquee-track{display:flex;width:max-content;animation:scroll 26s linear infinite;font-family:var(--disp);font-size:30px;padding:8px 0;white-space:nowrap}
+.marquee-track span{padding:0 18px}
+.marquee-track .o{color:#c46a00}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* reveal */
+.rv{transform:translateY(14px);transition:transform .6s ease}
+.rv.on{transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.marquee-track{animation:none}.cursor{animation:none}html{scroll-behavior:auto}}
+
+/* gallery */
+.grid10{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:36px}
+@media(max-width:820px){.grid10{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:460px){.grid10{grid-template-columns:repeat(2,1fr)}}
+.card{background:#000;border:2px solid var(--line);padding:0;cursor:pointer;text-align:left;color:#fff;font-family:var(--mono);transition:border-color .15s,transform .15s;min-height:44px}
+.card:hover,.card.sel{border-color:var(--orange);transform:translateY(-4px)}
+.card img{width:100%;aspect-ratio:1;object-fit:cover}
+.card .meta{padding:10px 12px 12px;border-top:2px solid var(--line)}
+.card .meta b{font-family:var(--disp);font-size:24px;font-weight:400;letter-spacing:1px}
+.card .meta small{display:block;color:var(--dim);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.card .parent-tag{color:var(--orange)}
+.detail{margin-top:18px;border:3px solid #fff;background:var(--panel);padding:22px;display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:center}
+.detail img{width:180px;height:180px;border:2px solid var(--orange)}
+.detail h3{font-size:40px}
+.detail .id{word-break:break-all;color:var(--dim);font-size:13px;background:#000;border:1px dashed var(--line);padding:10px 12px;margin:10px 0}
+.copy{background:#fff;color:#000;border:0;font-family:var(--mono);font-weight:700;padding:12px 18px;cursor:pointer;min-height:44px;letter-spacing:1px;text-transform:uppercase;font-size:13px}
+.copy:hover{background:var(--orange)}
+@media(max-width:600px){.detail{grid-template-columns:1fr}.detail img{width:140px;height:140px}}
+
+/* two col / panels */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.panel{border:2px solid var(--line);background:var(--panel);padding:28px}
+.panel h3{font-size:36px;margin-bottom:12px}
+.panel p{color:var(--dim);margin:0 0 14px}
+.panel p b,.panel li b{color:#fff}
+.panel ul{margin:0;padding-left:20px;color:var(--dim)}
+.panel li{margin-bottom:8px}
+.panel.hot{border-color:var(--orange)}
+.big-num{font-family:var(--disp);font-size:84px;line-height:.9;color:var(--orange)}
+.hash{word-break:break-all;background:#000;border:1px dashed var(--line);padding:12px;font-size:13px;color:var(--orange2)}
+
+/* timeline */
+.timeline{margin-top:44px;position:relative;padding-left:34px}
+.timeline:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;background:repeating-linear-gradient(#fff 0 10px,transparent 10px 18px)}
+.tl{position:relative;padding:0 0 38px}
+.tl:before{content:"";position:absolute;left:-34px;top:8px;width:15px;height:15px;background:#000;border:3px solid #fff}
+.tl.hot:before{background:var(--orange);border-color:var(--orange);box-shadow:0 0 0 5px rgba(247,147,26,.25)}
+.tl .when{font-family:var(--disp);font-size:30px;color:var(--orange);letter-spacing:1px;line-height:1}
+.tl h3{font-size:36px;margin:4px 0 6px}
+.tl p{color:var(--dim);max-width:760px;margin:0}
+.tl p b{color:#fff}
+.tl .block{display:inline-block;border:1px solid var(--line);color:var(--dim);font-size:12px;letter-spacing:1px;padding:3px 9px;margin-bottom:8px;text-transform:uppercase}
+.tl .block b{color:#fff}
+
+/* rarity */
+.rar{margin-top:36px;border:2px solid #fff;background:#000}
+.rar-row{display:grid;grid-template-columns:190px 1fr 120px;gap:18px;align-items:center;padding:20px 24px;border-bottom:2px solid var(--line)}
+.rar-row:last-child{border-bottom:0}
+.rar-row .name{font-family:var(--disp);font-size:34px;line-height:1}
+.rar-row .name small{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+.bar{height:22px;background:#1a1a1a;border:1px solid var(--line);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0;width:0;background:repeating-linear-gradient(90deg,#fff 0 10px,#cfcfcf 10px 20px);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.rar-row.legendary .bar i{background:repeating-linear-gradient(90deg,var(--orange) 0 10px,#c46a00 10px 20px)}
+.rar-row.legendary .name{color:var(--orange)}
+.rar-row .count{text-align:right;font-family:var(--disp);font-size:38px;line-height:1}
+.rar-row .count small{display:block;font-family:var(--mono);font-size:11px;color:var(--dim)}
+@media(max-width:640px){.rar-row{grid-template-columns:1fr 84px}.bar{grid-column:1/-1;order:3}}
+.samples{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.samples figure{margin:0;border:2px solid var(--line);background:#000}
+.samples img{width:100%;aspect-ratio:1;object-fit:cover}
+.samples figcaption{padding:8px 12px;font-size:12px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;border-top:2px solid var(--line)}
+.samples figcaption b{color:var(--orange)}
+@media(max-width:640px){.samples{grid-template-columns:1fr 1fr}}
+
+/* mint + calculator */
+.mint{border:3px solid var(--orange);background:var(--panel);padding:32px;margin-top:36px;box-shadow:10px 10px 0 #fff}
+.mint-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px}
+@media(max-width:820px){.mint-grid{grid-template-columns:1fr}}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.kv span{color:var(--dim)} .kv b{text-align:right}
+.kv b.o{color:var(--orange)}
+input[type=range]{width:100%;accent-color:var(--orange);height:44px;cursor:pointer}
+.calc-out{font-family:var(--disp);font-size:56px;line-height:1;color:#fff}
+.calc-out em{color:var(--orange);font-style:normal}
+.note{color:var(--faint);font-size:13px}
+
+/* faq */
+details{border:2px solid var(--line);background:var(--panel);margin-top:12px}
+summary{cursor:pointer;padding:18px 22px;font-family:var(--disp);font-size:28px;letter-spacing:.5px;list-style:none;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+ ";color:var(--orange)}
+details[open] summary:before{content:"− "}
+details p{padding:0 22px 20px;margin:0;color:var(--dim)}
+details p b{color:#fff}
+
+footer{margin-top:100px;border-top:3px solid #fff;padding:44px 0 56px;text-align:center;position:relative;z-index:1}
+footer .fbrand{font-family:var(--disp);font-size:52px;line-height:1}
+footer .fbrand span{color:var(--orange)}
+footer p{color:var(--dim);font-size:14px}
+footer img{width:100%;max-width:1180px;margin:0 auto 34px;border:2px solid var(--line)}
+.src{font-size:12px;color:var(--faint)}
+.src a{color:var(--dim);padding:6px 2px;display:inline-block}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="#top"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAMgCAIAAABUEpE/AAAOg0lEQVR4nO3dwW7byAJFwXCg//9lzcIB4kXM2OKhupus2j48TJuihINe3Pz6BQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAT2+gDAGM8n8/RR+Afts1PNKzqv9EHAAC4GoEFABATWAAAMYEFABATWAAAMYEFABATWAAAMYEFABATWAAAMYEFABATWAAAMYEFABATWAAAMYEFABATWAAAMYEFABATWAAAMYEFABATWAAAsW30AeDuns/n6CP8xbb5cXiHOT/9fd4N+A43WAAAMYEFABATWAAAMYEFABATWAAAMYEFABATWAAAMYEFABATWAAAscfoA8D1rbjWDcARbrAAAGICCwAgJrAAAGICCwAgJrAAAGICCwAgJrAAAGICCwAgJrAAAGLb6APAGkatsW/bmC+p9fn38Pl+NuppwBncYAEAxAQWAEBMYAEAxAQWAEBMYAEAxAQWAEBMYAEAxAQWAEBMYAEAxB6jDwCzmHPbGoAVucECAIgJLACAmMACAIgJLACAmMACAIgJLACAmMACAIgJLACAmMACAIhtow8A73PeVvu2jfkqWZ/nNee9saPeyVHfQfiKGywAgJjAAgCICSwAgJjAAgCICSwAgJjAAgCICSwAgJjAAgCICSwAgNhj9AGgdL1l8+v9RfuL23PugF/vUwDO5gYLACAmsAAAYgILACAmsAAAYgILACAmsAAAYgILACAmsAAAYgILACC2N14MEzpvU3t/y/uIu+2AH3mSc36+d/sE9634TTnvzPAVN1gAADGBBQAQE1gAADGBBQAQE1gAADGBBQAQE1gAADGBBQAQE1gAALHH6APAFVj65j723/Y5N9NXPDOrc4MFABATWAAAMYEFABATWAAAMYEFABATWAAAMYEFABATWAAAMYEFABCz5M50rKLf2f6m9qh3Y85TXY/nzJW4wQIAiAksAICYwAIAiAksAICYwAIAiAksAICYwAIAiAksAICYwAIAiO3N5sJJzltk3l+C3ne9negjT4P3uN5bd8Sc31/fI17jBgsAICawAABiAgsAICawAABiAgsAICawAABiAgsAICawAABiAgsAIGaglheNWqCec+t5Thaor+167/N5b6ydd97PDRYAQExgAQDEBBYAQExgAQDEBBYAQExgAQDEBBYAQExgAQDEBBYAQMwELS+acxn5etvWo8y5T73ivx9wHm/7Z3P+bsz55vAebrAAAGICCwAgJrAAAGICCwAgJrAAAGICCwAgJrAAAGICCwAgJrAAAGKP0QcA+GPOdfIjp7LlDffkBgsAICawAABiAgsAICawAABiAgsAICawAABiAgsAICawAABiAgsAIGbJHQD47bx/TeFu/6qBGywAgJjAAgCICSwAgJjAAgCICSwAgJjAAgCICSwAgJjAAgCICSwAgJgld7503p4vwB3s/4rebdn8btxgAQDEBBYAQExgAQDEBBYAQExgAQDEBBYAQExgAQDEBBYAQExgAQDEzMje2qit9iP7xfbl32PUxvScn++ci9tzPqsVzfmLNOdbx/e5wQIAiAksAICYwAIAiAksAICYwAIAiAksAICYwAIAiAksAICYwAIAiD1GHwDgD+vVn9lqh3W5wQIAiAksAICYwAIAiAksAICYwAIAiAksAICYwAIAiAksAICYwAIAiAksAICYwAIAiAksAICYwAIAiAksAICYwAIAiAksAICYwAIAiAksAICYwAIAiD1GHwCAv9u2bed/fT6fbzsJ8FNusAAAYgILACAmsAAAYgILACAmsAAAYgILACAmsAAAYgILACAmsAAAYpbcGcACNV9Z8d3Y31sf9d9d8UnO6W5P8ry/d9Q3ZRQ3WAAAMYEFABATWAAAMYEFABATWAAAMYEFABATWAAAMYEFABATWAAAMUvuAIfsL1/fbb16RXfbauc93GABAMQEFgBATGABAMQEFgBATGABAMQEFgBATGABAMQEFgBATGABAMQsufOiOfepLTLDPflFqsz5JFfkBgsAICawAABiAgsAICawAABiAgsAICawAABiAgsAICawAABiAgsAIGbJnS+tuOe7f+YVV5WBD36RWIsbLACAmMACAIgJLACAmMACAIgJLACAmMACAIgJLACAmMACAIgJLACAmCV3vrS/Mny9VeV9NpfvbMW3fUXXe85+N+7MDRYAQExgAQDEBBYAQExgAQDEBBYAQExgAQDEBBYAQExgAQDEBBYAQOxqs7n8yKiVYXvN73G958xn3roZnPcp3O1JXo8bLACAmMACAIgJLACAmMACAIgJLACAmMACAIgJLACAmMACAIgJLACA2GP0AbijI9vHc64bHznVnHvczGDOd2PO7+ARcz5nVucGCwAgJrAAAGICCwAgJrAAAGICCwAgJrAAAGICCwAgJrAAAGICCwAgZskdBrMCf2ejPsHrrbHDbNxgAQDEBBYAQExgAQDEBBYAQExgAQDEBBYAQExgAQDEBBYAQExgAQDELLlD4Mge95FN7TlX4K93qn13W2Nf8TOC93ODBQAQE1gAADGBBQAQE1gAADGBBQAQE1gAADGBBQAQE1gAADGBBQAQs+QO8A9322o/z/XW5+ErbrAAAGICCwAgJrAAAGICCwAgJrAAAGICCwAgJrAAAGICCwAgJrAAAGJXmwnmbeZcRr7e8vURK+6Pn3fmOU91hLf9+1b8LrA6N1gAADGBBQAQE1gAADGBBQAQE1gAADGBBQAQE1gAADGBBQAQE1gAADEjs7zItvUM5vwUmIHvwgzu9inwmRssAICYwAIAiAksAICYwAIAiAksAICYwAIAiAksAICYwAIAiAksAICYkVleNOdu8r4VV5VXfM7Mz3fhPVZ8zlTcYAEAxAQWAEBMYAEAxAQWAEBMYAEAxAQWAEBMYAEAxAQWAEBMYAEAxIzMcooVN5cBfspWO19xgwUAEBNYAAAxgQUAEBNYAAAxgQUAEBNYAAAxgQUAEBNYAAAxgQUAEDNBywB23mewv0DtM4IPttp5jRssAICYwAIAiAksAICYwAIAiAksAICYwAIAiAksAICYwAIAiAksAIDYY/QBgLMcWaC281458ilc7zl7r7gPN1gAADGBBQAQE1gAADGBBQAQE1gAADGBBQAQE1gAADGBBQAQE1gAALHXJ4ZhiPO2nldc3D5y5vNcb4/bc/4+3yP44AYLACAmsAAAYgILACAmsAAAYgILACAmsAAAYgILACAmsAAAYgILACD2GH0AYM95G9P7q9lH/rv7/9/r7Y/vO/L37p9q1HNecasd3s8NFgBATGABAMQEFgBATGABAMQEFgBATGABAMQEFgBATGABAMQEFgBA7KzxYhhixfXqOTfE9znz913vL9o3aqt9zqfBnbnBAgCICSwAgJjAAgCICSwAgJjAAgCICSwAgJjAAgCICSwAgJjAAgCImb7lUu62Ij3q7903aud9xX3589ztnbTkzmzcYAEAxAQWAEBMYAEAxAQWAEBMYAEAxAQWAEBMYAEAxAQWAEBMYAEAxEzfwm9HFqhtiH/fnIvb13vO+458Cuc9qznfDXiNGywAgJjAAgCICSwAgJjAAgCICSwAgJjAAgCICSwAgJjAAgCICSwAgJjZXPjtblvec5pzYZz3sOTOlbjBAgCICSwAgJjAAgCICSwAgJjAAgCICSwAgJjAAgCICSwAgJjAAgCImc2F01kY5z6sscMHN1gAADGBBQAQE1gAADGBBQAQE1gAADGBBQAQE1gAADGBBQAQE1gAADGBBQAQE1gAADGBBQAQE1gAADGBBQAQE1gAADGBBQAQE1gAADGBBQAQE1gAALFt9AGAMZ7P5+gj8A/b5icaVuUGCwAgJrAAAGICCwAgJrAAAGICCwAgJrAAAGICCwAgJrAAAGICCwAgJrAAAGICCwAgJrAAAGICCwAgJrAAAGICCwAgJrAAAGICCwAgJrAAAGICCwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPiR/wH71YbEa/+EZwAAAABJRU5ErkJggg==" alt="ONEBIT MAXI profile creature">ONEBIT <span>MAXI</span></a>
+    <div class="nav-links">
+      <a href="#genesis">Genesis 10</a>
+      <a href="#history">History</a>
+      <a href="#rarity">Rarity</a>
+      <a href="#mint">Mint</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn nav-cta" href="https://ord-dropz.xyz/marketplace/listing_1797815722635" target="_blank" rel="noopener">Mint on Ord Dropz</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+
+  <!-- HERO -->
+  <header class="hero">
+    <p class="pre">555 creatures · 1 bit each · inscribed on <b>Bitcoin</b></p>
+    <h1>ONEBIT<br><span class="o">MAXI</span></h1>
+    <p class="tag">No roadmap. No promises. <i>Just maxi.</i><span class="cursor" aria-hidden="true"></span></p>
+    <img class="hero-img" src="data:image/png;base64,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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoK7/AIxkQeYKEVzsAAAAAElFTkSuQmCC" alt="The ten Genesis ONEBIT MAXI creatures in white one-bit pixel art on black">
+    <div class="hero-ctas">
+      <a class="btn" href="https://ord-dropz.xyz/marketplace/listing_1797815722635" target="_blank" rel="noopener">Mint on Ord Dropz →</a>
+      <a class="btn ghost" href="#history">Read the history</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n"><span data-count="555">0</span></div><div class="l">Total supply</div></div>
+      <div class="stat"><div class="n"><span data-count="548">0</span><em>B</em></div><div class="l">Avg. file size</div></div>
+      <div class="stat"><div class="n">12,000<em> sats</em></div><div class="l">Mint price</div></div>
+      <div class="stat"><div class="n"><span data-count="10">0</span></div><div class="l">Genesis inscribed</div></div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>
+
+  <!-- WHAT -->
+  <section class="rv">
+    <p class="kicker">// 01 — What is this?</p>
+    <h2>White pixels.<br>Black void. <span class="o">Bitcoin forever.</span></h2>
+    <p class="lede">ONEBIT MAXI is a collection of <b>555 Bitcoin-maxi creatures</b> drawn in pure <b>1-bit</b> — every pixel is either fully white or fully black. No gradients, no color, no filler. Each piece is a 512×512 pixel-perfect file averaging just <b>548 bytes</b> (range 0.33–0.81 KB), inscribed directly onto Bitcoin as Ordinals by artist <b>Syn (@0xkillers)</b>.</p>
+    <div class="cols">
+      <div class="panel hot">
+        <div class="big-num">548<span style="font-size:36px"> bytes</span></div>
+        <h3>Why so tiny?</h3>
+        <p>An inscription lives inside a Bitcoin transaction, and <b>you pay for block space by the byte</b>. A bloated image costs more to inscribe and more to move — forever. A 548-byte maxi is almost pure signal: the smallest possible file carrying the loudest possible message.</p>
+        <p>Tiny files also age well. They load instantly, verify trivially, and will still be readable by any node, anywhere, for as long as Bitcoin runs.</p>
+      </div>
+      <div class="panel">
+        <h3>One bit is enough</h3>
+        <p>1-bit art is the oldest digital aesthetic there is — one bit per pixel, on or off, true or false. It is the same binary logic Bitcoin itself runs on: a hash either meets the target or it doesn't. A block is either valid or it isn't.</p>
+        <ul>
+          <li><b>512×512</b> pixel-perfect, white on black</li>
+          <li><b>0.33–0.81 KB</b> per file — lighter than this paragraph</li>
+          <li><b>Parent–child provenance</b> rooted in Genesis #1</li>
+          <li>No roadmap. No promises. <b>Just maxi.</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENESIS -->
+  <section id="genesis" class="rv">
+    <p class="kicker">// 02 — The first ten</p>
+    <h2>Genesis <span class="o">10</span></h2>
+    <p class="lede">The first ten maxis were inscribed by hand, one by one, on Bitcoin — inscription numbers <b>#128,290,166 – #128,290,176</b>. <b>Genesis #1 (#128,290,166)</b> is the <b>parent</b> of the whole collection: every one of the remaining 545 pieces is minted as its child, so provenance traces back to a single on-chain root. Tap any creature to inspect its inscription ID.</p>
+    <div class="grid10" id="grid10"></div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+    <p class="note" style="margin-top:16px">Nine of the Genesis ten are listed on Satflow at 25,000 sats; the official floor is 15,000 sats. Genesis pieces carry the Common rarity plus the one-time <b style="color:#fff">Genesis First 10</b> trait — there will never be an eleventh.</p>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="history" class="rv">
+    <p class="kicker">// 03 — The chain that carries them</p>
+    <h2>From block hash<br>to <span class="o">1-bit maxi</span></h2>
+    <p class="lede">Every ONEBIT MAXI sits on top of seventeen years of chained hashes. This is the history underneath the pixels — how a timestamped ledger of blocks became a canvas that can hold art forever.</p>
+
+    <div class="panel" style="margin-top:32px">
+      <h3>The genesis block hash</h3>
+      <p>On <b>3 January 2009</b>, Satoshi Nakamoto mined Bitcoin's first block — <b>block 0</b>. Its coinbase carried a newspaper headline: <i>“The Times 03/Jan/2009 Chancellor on brink of second bailout for banks.”</i> Every block since links to the one before it by embedding its hash, forming one unbroken chain back to this string:</p>
+      <p class="hash">000000000019d6689c085ae165831e93<br>493ae763ae46a2a6c172b3f1b60a8ce26f</p>
+      <p style="margin:0">Change one byte anywhere in history and every hash after it breaks. That is why an inscription, once buried under enough blocks, is effectively permanent.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl hot">
+        <span class="block">Block <b>0</b></span>
+        <div class="when">3 JAN 2009</div>
+        <h3>The Genesis Block</h3>
+        <p>Satoshi mines block 0 and starts the timechain. The first <b>50 BTC</b> are created, and with them the first 5 billion satoshis — the smallest unit of Bitcoin, <b>1 sat = 0.00000001 BTC</b>. Every sat that will ever exist is born in a block, in a known order.</p>
+      </div>
+      <div class="tl">
+        <span class="block">Blocks <b>210,000 · 420,000 · 630,000 · 840,000</b></span>
+        <div class="when">2012 → 2024</div>
+        <h3>The Halvings</h3>
+        <p>Every 210,000 blocks the mining reward is cut in half: <b>50 → 25 BTC</b> (28 Nov 2012), <b>25 → 12.5</b> (9 Jul 2016), <b>12.5 → 6.25</b> (11 May 2020), <b>6.25 → 3.125</b> (20 Apr 2024). Supply is capped at <b>21 million BTC</b> — scarcity written into the hash chain itself. Maxis are born from this schedule.</p>
+      </div>
+      <div class="tl">
+        <span class="block">Taproot · Block <b>709,632</b></span>
+        <div class="when">NOV 2021</div>
+        <h3>Taproot Opens the Door</h3>
+        <p>The Taproot upgrade activates, letting data be revealed inside a transaction's witness at a discount. Nobody yet knows it, but Bitcoin just gained a way to carry arbitrary files — images included — directly on the base layer.</p>
+      </div>
+      <div class="tl hot">
+        <span class="block">Block <b>767,430</b> · Inscription <b>#0</b></span>
+        <div class="when">14 DEC 2022</div>
+        <h3>Ordinal Theory &amp; Inscription #0</h3>
+        <p>Developer <b>Casey Rodarmor</b> publishes <b>Ordinal Theory</b>: a scheme that numbers every satoshi in the order it was mined and tracks it through transactions. Suddenly individual sats have identities — and data can be <b>inscribed</b> onto a specific sat. His first test, Inscription #0, is a tiny pixel-art skull. A 1-bit maxi would feel right at home.</p>
+      </div>
+      <div class="tl">
+        <span class="block">2023 →</span>
+        <div class="when">2023</div>
+        <h3>Provenance: Parents, Children, Recursion</h3>
+        <p>The protocol grows up. <b>Parent–child inscriptions</b> let a collection prove its origin on-chain: children point back to a parent, so fakes can't claim the lineage. <b>Recursive inscriptions</b> let one inscription reference the contents of another, so art can be built from art already on-chain. Provenance stops being a promise and becomes math.</p>
+      </div>
+      <div class="tl hot">
+        <span class="block">Inscriptions <b>#128,290,166+</b></span>
+        <div class="when">DEC 2026</div>
+        <h3>ONEBIT MAXI Is Inscribed</h3>
+        <p>Syn inscribes the <b>Genesis 10</b> by hand. Genesis #1 becomes the parent; the remaining <b>545 maxis</b> mint as its children on Ord Dropz at <b>12,000 sats</b> each. 555 white-on-black creatures, ~548 bytes apiece, chained into the same ledger that started with block 0. <b>No roadmap. No promises. Just maxi.</b></p>
+      </div>
+    </div>
+    <p class="src">History sources:
+      <a href="https://www.spark.money/tools/bitcoin-time-chain-milestones" target="_blank" rel="noopener">Bitcoin timechain milestones</a> ·
+      <a href="https://probablock.com/en/milestones" target="_blank" rel="noopener">Probablock milestones</a> ·
+      <a href="https://www.mstrcat.com/academy/lesson/l5-3-3-ordinal-theory-and-inscriptions/" target="_blank" rel="noopener">Ordinal theory &amp; inscriptions</a>
+    </p>
+  </section>
+
+  <!-- RARITY -->
+  <section id="rarity" class="rv">
+    <p class="kicker">// 04 — Rarity</p>
+    <h2>Four tiers.<br><span class="o">Fifteen legends.</span></h2>
+    <p class="lede">Rarity is fixed across the full 555. The Genesis 10 sit inside Common, distinguished only by their <b>Genesis First 10</b> trait — and by being first, which on Bitcoin is the rarest trait of all.</p>
+    <div class="rar" id="rar"></div>
+    <div class="samples">
+      <figure><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIAAQAAAADcA+lXAAAB20lEQVR42u2by27DMBADxSL//8vsJbEtS4ol9FJQM4cURVwWoDb7slMKAMAjbl57/Pz13yCAAAL/RUBP+eDpOkyMEAAAAACYGBf9PEzSZMX3iV58HxMjBbwaKJi4q4DxIF3AXg4ETAwVMB7sKOC1c2deyBR4dY5a7ZlrmCwwMURAzQF7ZZrExNR8UIrVHLxL0T1ahIkxAqqLgef/hjiIFHAVFvMNIyYigECgwGxCkKoCgolpAiuVwceVmBgloNlAUB0GmBgoMLtaNCYGC7z3Ax6nBJ0rBGFirMDZAOr7rqEU0SdG94l+V36NuwPXCQMT8wR0vmqcDjAxUEDXfKBrVXDvQh+NhDAxeF7QZX7U+/T1+aVpFjExX8A+gqBJD8yNcQKviaKhb6sFTIx+/uATA27bA/YH2QLqfOpdHb7P/QEm7lAX3BsSjYl7CEhtr3j5oe60iYnRfaInUgEmbi4gPMgWUL8+3AqHMHELAT/cb8TETQR8LpXrZGBM3FFAt0HCmJgqoP6koMvXHI9a0X1EBRNDBdS/nTAIA0zMFrj3ihqlD0yMFWi/5P65zSBM3KY/uIbA2R9qEAaYGB0H3dGA/cF+AjynSj7oZgRhYrIAAAAAAAAAAAAAAADAKr8Q22jiKtx/DQAAAABJRU5ErkJggg==" alt="ONEBIT MAXI #555, a Legendary flip-crown creature"><figcaption><b>Legendary</b> · #555</figcaption></figure>
+      <figure><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIAAQAAAADcA+lXAAACBUlEQVR42u2dwXLCMAxEpU7//5e3ByDEju2Y9tJZPZ0IZHY6r0JeCdFGEERErl7Uxl1ff/0JEPgPArlKghw9BqKjwH0tmFwDEQEEOBeAWCoPFBGJT6yeB7rtJYBYQyATBggsGgQgFvMHCUTmB7vlAIgIIOAvIPwB/uCZA/SNdQS+P/SPQKxRD/R+WhEZussIIHr7A/qFwgKj376AWE1AvygNQLT2icE8kTx42cSdVACiX7+g9T7CMDGA6DlH0vSm8XAJiNUEjmxojCMQ3erBYwdJ57d/jmpFO1wCoq9PVJ8cR9IoItSsKgHRNw+ysQPnUyAfiQDEggI5SREgmvuDxU3KfpUZiCUF1FcEILr5gxwfBbr0CwJiDZ947RSaDEmdvCIQDfNAM3v4ejUvFQGIxvVAEVPTCETzfuFaEppbmg+h3hNFINp9j2W9q96uoxxXQHQT0DIRNKkjQDTzBzpX/KNDzOaJQSIA0VmgXU95HgICon09aA//7D9UEBArCggGlecHOUqEXH+zCYg199KAaFwPhjsn59qQ001mIDrNE/W2g4MJYwKxhoCadz4Qq9YDda7wzhQA0fRcOG0baMseAtFXID8cHQDRrx50c4PsHgOxpEBuWQMgmgvkpkcEoqmAFldArCpAPSgqoHFZ4O8j1RLY/ddcQPQTIAiCIAiCIAiCIIhV/AB2A3ppSTMzCAAAAABJRU5ErkJggg==" alt="A Rare ONEBIT MAXI creature"><figcaption><b>Rare</b> · sample</figcaption></figure>
+      <figure><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIAAQAAAADcA+lXAAACeElEQVR42u2dzY7CMAyEPat9/1eePZTSpCSFistq8lkCVQJ8GLnj8U9Kuaq+ePmnvjQc/AcHGIZhGNaZv/w5yRV9gMWY3tOFyhdf42aKcPA7zhRqk8YWBh7HDSBmxIE1pgEdfCH0QbwDfSYetZPES4oAxGAHmuYK8sIyfOBbehIQk/XBLFkIfbAGH7hKDSWo/BAH+zUgruDgFAZlHwWDh0kDEAMdnMOgZw1LevkQEDPygke1gXzKDvu1qvofoA9CHGgqGzyuIfofCBAz60aPwuCifATE2HphTwo6mECNfADEFfoHqrqzlIA+SOSDdrLYzRz1SBeGD1ZwoOEoCRAXyAujqhEQ13PgD2oC9MGq/YPP9QUgpu6lPW/1Z+mg5hoQl3MwaSgC4gr9g40H9DzD2E0b0Qdr9A+q6x74k+8DYqgD3QsbQMzdV7Y82T5qOUOAGBQHk/1ET08xuYsg9EEwH9SxlGoN15OOGAHE4HNt6sLB/T5CryABMXa+sOWLWSdhP/QoQExy4LkGsLcB5DkrtAeb0AeVuo/U8YH2e7/dUGwzByBGx0GpKQysqm7EIHRidBy4LynPEdGFCPogSifOzzc2nxxrStvY4VCR6IOQOLhoI1tDnuiIhP2DvLzgOosDTcOAvBCsD1wjRaBLtgDEuP6B6yIPTCIIfZCaFwSIOLgdBoAYxwe+QR2AGKwP3th4EgGIK/GBJo/JAsS1HMx31AAxmw+6Z+FcnH0FxDR9IJ22DfR492DWhD4Ic6CLmkD1jIAZHTBfqOg91VYXXD4QARBXcKC3sQKI6/QPrmbTgMj/M2EYhmF5xv834gDDMOycF755QaoRDv4AKgzEQqkewcQAAAAASUVORK5CYII=" alt="An Uncommon ONEBIT MAXI creature"><figcaption><b>Uncommon</b> · sample</figcaption></figure>
+      <figure><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIAAQAAAADcA+lXAAACS0lEQVR42u2c0Y5CIRBD6cb//+Xug0YHLlxJ9mVTTp9UsCaFW2YGsDUAAAAAAACW8H7PoevPX38agv9EYO/NEyPiGQT3E8KImEmgMr6f1xrHftINESGAINQP6qM+PPTLBkQ8iWA6+IiY6geuH/jayRcDQcREAt1UErR4jYiB8UGZAOong7omRDyFQJcIQYiYTvBYxIbVJywZEePngVXsX8sQoZaThIiBflCGVZOQYDItyjcQMSdO9Fg4nsWJpYcQMZXAaIAfeFwN5uuCPh0RMZnA7T6LNCJG+0G7GoHeUYNHh2DfOZegZAxSZwAex16ImOsH/crvWjO4BBGIGEygWkB8eoLfBuGlGyBiMEF3KFXdJ+wzhRK89hc87i1rNe4mTkwmmNaRJEQ8Lm9U6zca3VQefrdxswkRjyBw2ys2I2JqXVmX0tHQQF35sHxhpwERU/ygqw6s3lzaEDGVQO8UQZPMQQubQMQMArtMA88mgVQzhnGFQMSMdaHsJah9Ckqenkn0u94sRAwkmN1i0V7siIgZdWW5Dxaf5aP+/MEnNnDTED8iYkh8sCwntNbsr7UkREysK4+1I9W31JUPIXD5VxzfTRtETPWDkgh4I61AxMx5UB3geoGprhaIGE5wd7kdEY/xA8+zBk3bEDGVgHttZxM8atb4JTV4eQNxIgQQ5MYH5ehhOZLo8WajZocYETGKYHZtbZo18P/KyX6gxcmD2TTQ4BWImHa/cadsYPLGdAKhwcEEAGwsA+Zhwg+2qoyIyLoAAAAAAAAAiMYvA5KqM3dx9w0AAAAASUVORK5CYII=" alt="A Common ONEBIT MAXI creature"><figcaption><b>Common</b> · sample</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- MINT -->
+  <section id="mint" class="rv">
+    <p class="kicker">// 05 — Mint</p>
+    <h2>545 children<br>of <span class="o">Genesis #1</span></h2>
+    <div class="mint">
+      <div class="mint-grid">
+        <div>
+          <div class="kv"><span>Collection</span><b>ONEBIT MAXI — 555 total</b></div>
+          <div class="kv"><span>Genesis inscribed</span><b>10 · #128,290,166+</b></div>
+          <div class="kv"><span>Minting as children</span><b>545 on Ord Dropz</b></div>
+          <div class="kv"><span>Price</span><b class="o">12,000 sats</b></div>
+          <div class="kv"><span>Limit</span><b>3 per wallet</b></div>
+          <div class="kv"><span>File size</span><b>~0.53 KB avg (0.33–0.81 KB)</b></div>
+          <div class="kv"><span>Genesis on Satflow</span><b>9 listed · 25,000 sats</b></div>
+          <div class="kv"><span>Official floor</span><b>15,000 sats</b></div>
+          <p style="margin:26px 0 0"><a class="btn" href="https://ord-dropz.xyz/marketplace/listing_1797815722635" target="_blank" rel="noopener">Mint on Ord Dropz →</a></p>
+        </div>
+        <div>
+          <h3 style="font-size:34px;margin-bottom:6px">What will you actually pay?</h3>
+          <p style="color:var(--dim);margin:0 0 8px">Drag the network fee rate. Because a maxi is only ~0.53 KB, the fee barely moves — that is the whole point of 1-bit.</p>
+          <label for="rate" style="font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--dim)">Network fee · <b id="rateLabel" style="color:#fff">1 sat/vB</b></label>
+          <input type="range" id="rate" min="1" max="50" step="1" value="1">
+          <div class="calc-out"><em id="total">17,113</em> sats</div>
+          <p class="note" id="breakdown"></p>
+          <p class="note">Estimate: 12,000 artist price + 330 output value + 3,500 platform fee + network fee scaled from 1,283 sats at 1 sat/vB. Final cost is calculated at checkout on Ord Dropz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="rv">
+    <p class="kicker">// 06 — FAQ</p>
+    <h2>Questions,<br><span class="o">maxi answers</span></h2>
+    <div style="margin-top:28px">
+      <details open><summary>What exactly am I minting?</summary>
+        <p>One of <b>545 ONEBIT MAXI inscriptions</b>, minted as a <b>child of Genesis #1</b> (inscription #128,290,166) on Ord Dropz for <b>12,000 sats</b>, limit <b>3 per wallet</b>. Your creature is a 512×512 1-bit PNG inscribed onto a satoshi on Bitcoin itself — no sidechain, no external image host.</p></details>
+      <details><summary>Why 1-bit? Why so small?</summary>
+        <p>Inscription fees scale with file size, because block space is the scarce resource. At <b>~548 bytes average</b>, a maxi costs a fraction of a typical image inscription to create and move. Pure signal, minimum bytes — and a look that can never go out of style because it was never in fashion.</p></details>
+      <details><summary>What makes the Genesis 10 special?</summary>
+        <p>They were inscribed first, by hand — <b>#128,290,166 to #128,290,176</b> — and carry the <b>Genesis First 10</b> trait. Genesis #1 is the parent of all 545 minting pieces, so the entire collection's provenance roots in it. Nine genesis pieces are listed on Satflow at 25,000 sats (official floor 15,000 sats).</p></details>
+      <details><summary>What are the rarity tiers?</summary>
+        <p><b>Legendary 15 · Rare 136 · Uncommon 268 · Common 136</b> — 555 total. The Genesis 10 are Common by tier, set apart by their Genesis trait and inscription numbers.</p></details>
+      <details><summary>Is there a roadmap, utility, or token?</summary>
+        <p>No. <b>No roadmap. No promises. Just maxi.</b> 555 creatures on Bitcoin, made by Syn (@0xkillers). Anything beyond that would be a promise, and we don't make those.</p></details>
+      <details><summary>What wallet do I need?</summary>
+        <p>A Bitcoin wallet that supports Ordinals (Taproot addresses) with enough sats to cover the mint plus network fees — about <b>17,113 sats total at 1 sat/vB</b>. Always verify the listing on Ord Dropz before signing anything.</p></details>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABdwAAAH0CAIAAACo53h7AABBq0lEQVR4nO3deZxU1Zkw/ltNd0MD3YACIggGRRZRxAVRUFBwi7ivmDcuMYxmdBKdaNyymImJ4xJ1HN+4RXGL85Mx4pJEE1eUVQ0qbiyuICAiOw0Nvf7+6LwdbLqrbm19u6u+3z/8FFXnnvPUvbeq7afPeU4QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApCEWdQCtSPv27Q899NAxY8YMGTJk0KBB3bt3Ly0tLSkp2bx5c3l5+cqVKxcuXDh//vxXX3115syZlZWVUccLAAAA0MaNGTNmypQpmzdvrgunvLz80UcfHTVqVPpDL126NMyIK1asKCwsTLbzSZMmxe92zpw5YfqZM2dOyDOTWcOHD48f2IMPPphO/zU1NZs3b167du2nn3765ptvPv3007feeuuFF154wAEHFBcXJ3u2m3Pfffdl6oSEdPfdd8cP6Vvf+lYLh9ScXXbZJVPnGQAAoM1J+vf8HDNy5Mjbb7995MiRSR3VqVOn73znO9/5zndmzpx5ySWXzJ07N0vhNdhpp50mTJjw9NNPZ3ugvFJQUFBSUlJSUtK1a9f+/ftv+1JFRcUrr7zy9NNPT5kyZf369VFFCAAAQA4riDqAyLRv3/53v/vd7Nmzk83IbGv06NFvvPHGbbfdVlRUlMHYmnT++ednewgalJSUHHvssffcc8+XX355zz339OvXL+qIAAAAyDV5mpTp06fP9OnTL7roolgs3ao6BQUFl1566bRp03baaaeMxNacY489tlevXlkdgu2VlJRccMEFixYt+tnPftYCqTcAAADyRz4mZXr37j1t2rQRI0ZksM9Ro0a98sorPXv2zGCfjRQWFp5zzjnZ65842rdvf91117344os9evSIOhYAAAByRN4lZbp27fryyy8PGDAg4z0PGTLkpZde6ty5c8Z7bmAFU7TGjBnzyiuv7LjjjlEHAgAAQC7Ir6RMLBZ76KGHBg0alKX+99prr/vvvz9LnQdBMGjQoNGjR2evfxIaOnTo1KlTCwry64MDAABANuTX75Y/+tGPTjjhhKwOccYZZ1xwwQXZ699kmciNGTPmsssuizoKAAAA2rw8Ssr07t37uuuua4GBbrjhhuxVHjnjjDOyukKKMH76059axAQAAECa8igpc9NNN5WWlrbAQN26dbv++uuz1Hnnzp3POOOMLHVOSF26dDnvvPOijgIAAIC2LV+SMgMGDDjrrLNCNq6urp48efIRRxzRvXv3oqKiHj16HH300Y888khNTU3IHs4999x+/fqlGmwCVjAl5aGHHoo1o7i4eMcddxw8ePApp5xy2223LVu2LHy3/+f//J/sxQwAAAC54957760L57PPPttnn32a7GT//fdfsmRJyH5uv/32MIEtXbo0ZIfbClmreNKkSfH7mTNnTph+5syZkzCkpUuXhukqsx588MGEgT344IMheysqKrrqqquqq6vDXILa2trMrmBasGBBwkHff//9DI6YS+EBAAC0RXkxU6a0tPS73/1umJYrVqwYO3bsvHnzmnx17ty5Y8eO/frrr8N0df7553fs2DGJKJNhskw2VFVV3XDDDRdddFGYxrFYbN999812SAAAAOSwvEjKnHbaaSUlJWFann/++UuWLInT4LPPPps0aVKYrjp37nziiSeGii9555xzTmFhYZY6z3P33ntvyAlEAwYMyHYwAAAA5LC8SMqEnCbzt7/97bnnnkvY7Jlnnnn55ZczOG4KevXqdeyxx2apc/7whz+EabbDDjtkOxIAAAByWO4nZUpLS8eMGROm5c033xyyz5Atx48fH3KGTgqsYMqeWbNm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6reSL3I8KbNgwYIwzQYPHpxC54MGDQrTbOHChSl0HsaqVaueeeaZJl8qKio6++yzszRunli3bl2YZqlViQYAAIAcT8rMnz+/oqIiYbNu3bolu4JpwIABYTbSLi8v/+ijj5LqOSlWMGXPli1bwjTr2rVrlgMBAAAgN+V4Uqampua9994L0zLZyiAHHnhgmGbvvPNOVud9Pf/880uXLm3ypT333FO5k3R06dIlTLNu3bplOxIAAAByUo4nZYLQ5VrHjx+fVLch24ccPWW1tbUPPvhgc6+eeeaZWR09t4WcAmNLbAAAAFKT+79Pvvjii2GaTZgwIXwVt4KCgpB7ToccPR2TJ09ubjJOaWlptkfPYXvvvXeYZps3b852JAC0QqohAtAaZO/nkTLALSP3kzLTpk2rrq5O2Kxv377jxo0L2edRRx218847J2y2devW1157LWSfKfvss89eeeWVbI+Shw466KAwzULWAwYAAIBGcj8ps2HDhunTp4dpefnll4fs8yc/+UmYZi+//HLLTKOIU+6X1HTo0OH0008P03Lx4sXZDgYAAICclPtJmSAIHn300TDNjjnmmGOOOSZhs+OPPz7knJqQ46Zv6tSpa9eubZmx8sQPfvCDHj16hGn58ccfZzsYAAAAclJeJGX++Mc/htze+IEHHoi/N3b//v3vu+++MF2Vl5c/+eSToeJL25YtW/7nf/6nZcbKB2PHjr3xxhtDNp4zZ05WgwEAACBX5UVSZv369SEnrfTq1evVV18dNmxYk6/uv//+r776as+ePcN09eCDD7ZkCVgrmDKic+fO11577QsvvFBcXBym/dq1a0PuuQ5Ay1CVkObEvxli3xRJhEBrE/9nSlKyF0b8Y2NpSCdmwsuLpEwQBDfddFNtbW2Ylv379587d+7vf//7cePGdevWrV27djvuuOORRx754IMPvv766/Hn0TSorq7+7W9/m17IyXn77bfffvvtlhyxkT59+mTwO6ve8OHDsxpzUVFRt27d+vbtO2bMmIsvvvixxx5buXLlL3/5y6KiopA9PPXUUwnLSN93331h3uygQYMSDjd06NAwXd19990h4wcAACBChVEH0EIWLVo0ZcqUs846K0zjwsLCSZMmTZo0KeXhHn744Zav/zp58uQ77rijhQdt/c4999xzzz03S52boAQAAEDK8mWmTBAEP/nJT8rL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+vTpixYtqn88YMCA9IPcVsNipfnz569du3bmzJnBNgua2oQsnZ+GMzB58uRtMzIAAAAtTFKG7Grfvn39gy1btkQbSTp69+6933771T/+/e9/n8FZf8uXL69/UL9KKIPqy/oGQVCfjqn/bxAEY8eOzexAWZWN87PDDjvUP/jqq68y1ScAAEAKJGXIriOOOKL+QcI9iVqz/fbbr35x5oYNG958880M9twwgShOwZTUNOy7VJ+Oeffdd+tnhWy7H1Prl43zs3nz5voHAwcOzFSfAAAAKci7mjI/+MEPhg4d2qtXr5qamjVr1rz33nsvvPDCrFmzsndgmse2RbFYrFOnTrvtttvJJ59cX/u2trb20UcfjTqu1A0ZMqT+wYIFC2pqajLV7d57793Q8+uvv56pboMgKCgoOPTQQ4MgWL169cKFC4MgqKmpeeONN8aPH7/zzjvvscceH330UQaHy5IsnZ8PP/ywfgXTBRdcMH/+/DadLgTSpN5hXnG5t5W9kqs5cJ4bnZz47yjni6rmQHXenOcatQbpXIW8S8oce+yxDY87duy4yy67fPvb3543b97Pf/7z+BskpXxgmse2FcOGDZszZ06TL61bt+6GG2547733WjikDOrdu3f9g8WLF6ffW1FRUe/evceMGXPuuefW7440d+7cOEmHe+65J05vd9xxx/YJr7322qtbt25BEMyaNavh/wZmzpw5fvz4IAjGjBnTmpMyyZ6fIMlTNHXq1NNPP72oqKhLly6TJ0+eN2/ejBkz5s2bN3/+/Kqqqky9CwAAgITyLinTpH322efee+89//zz16xZ0zIHpnlsW1FXVzdnzpzf/va3y5YtizqWtDQUNNm0aVNqPVxxxRVXXHFFky/NnDnz2muvzewfUhoKxzSUkgmCYNasWbW1tQUFBWPHjr3//vszOFz6WvL8LF269Lrrrvv5z39ev9/2Pvvss88++wRBUFVV9f7778+cOfO5557L+GoyAACA7eVLUmbVqlVTp06dPn368uXLV65cWVNT06NHj+HDh0+cOHGPPfYIgqBXr17XXHPN5ZdfnqkD0zw2N8RisYMPPnjKlCn333//Aw88EHU4qevQoUP9gwyWK66rq3v22WefeuqpbMwhqi8cU11d/cYbbzQ8uW7duvnz5w8dOnTgwIG9evVasWJFxsfNoKyen+eff/7zzz+/+OKLDzzwwIaphkVFRfvuu+++++574YUXPvbYY/fee6+JMwAAQFblS1LmmmuuafTMsmXLli1b9te//vWnP/1p/fKiQw45ZPfdd//kk08ycmCax7Y577777gUXXFD/OBaLdezYsV+/focddtiZZ57ZoUOHCy+8MBaLTZ48OdogU9aQi2nYTCp9sVjs6KOP/vzzzxMmHS688MJ58+aF77l///59+/YNguDtt99uKGpbb+bMmUOHDg2C4NBDD3388ceTj7rlhD8/QfKnKAiCRYsWXXLJJX369DnkkEP233//YcOGde3atf6loqKis88+e/DgwZdeemkGSwgBAAA0ki9JmebU1NTccMMNBxxwQM+ePYMgGDVqVMj8SMoHpnlsVk2cOPHSSy/d/vmZM2dedtll4fupq6vbtGnT/Pnz58+fP2PGjHvuuaegoOD73//+X//614YdjtuW8vLy+gcpb8x80003TZ06NQiCwsLC3r17T5gw4bvf/W5hYeHFF1+8adOm+pcypWF/pe2LSc+cObM+dzZmzJgMJmXSX1vUkudnW8uWLZsyZcqUKVOCIOjXr98BBxxw0kkn1e/KNGLEiIkTJ7bpAtVAbmixMqK5N1BbpP5upiT1fpOq7Bt/oEZdxe+5TVyU7AWZzt2eziXLAUmdunw7OW2RLbGDysrKGTNm1D/eddddW+DANI9tW957771p06YFQdCuXbv6nZjaoi+//LL+QfoXq7q6esmSJXfdddf1119f/8y//du/7bDDDml2u62GgjKXXHLJnG966KGH6l/ab7/9SktLMzVibW1tyJbV1dUJG2T7/DRnyZIlU6dOPe+885599tn6Z04++eQWGBcAAMhbkjJBEAQNRT2TnQeR8oFpHtu2NGw5PGjQoGgjSdmCBQvqHwwePLhdu3YZ6fMvf/nL7NmzgyDo2LHj+eefn5E+gyDo3r17wzbScbRr127UqFGZGrSysrL+Qf1mSdtreL6hZUJZOj8J1dbW3nrrrfV/Uthll10ymLoCAABoRFImCIKg4e/wDatUsn1gmsdmyWOPPXZQU5Jau7S9hmqpbff327fffrv+QVlZ2QEHHJCpbn/3u9/V//J/4okn9ujRIyN9jhkzJuSExoYJNenbsGFD/YPi4uImGzQ8n9Tdno3zE0Z5eXlDzrSsrKzFxgUAAPKNpExQWFg4evTo+seff/55CxyY5rFtTsOSn40bN0YbScq++OKLd999t/7xpEmTMrXe++OPP54+fXrw/yrLZqTPhoIy119/fZMptjPPPLO+wcEHH1y/J3T6Vq5cWf9g5513brJBw/NJbfmUjfMTRseOHbt06VL/uO3etAAAQOuX70mZWCx26aWX9urVq/6fDXVesndgmse2OTvttFNDKZmPP/442mDS0VDwde+99/73f//3JvMyffv2veSSS5Lq9pFHHql/cOKJJ6ZfOaVjx477779//eM5c+Y02Wbx4sX15ZZLSkpGjBiR5oj1Pvjgg/oHhx12WL9+/Rq9WlxcPHHixPrH8+fPT6rnzJ6fkC666KL6dNXKlSsbJgEBrUfsm6IOJ5SkYs5e45wfiG3VfVPU4bQu2bvN4p92t3eWxPJMo7dfF1ckVyQfxL8oScmL3Zduuumm6urqv//974sWLVq7du2aNWuqqqp23HHHYcOGnXHGGXvvvXd9s5deeqnRpJWUD0zz2LYuFot16NBh5513HjFixNlnn92pU6cgCGpqal544YWoQ0vdq6++Om3atMMOOywIgjPOOGPPPfd87LHH3nnnnXXr1nXu3Hnw4MFHHnnk0Ucf3VBAJ6T33nvvnXfeGT58ePv27b/73e/+93//dzpBNkx++eSTTxpmr2xv9uzZp556ahAEY8aM2X6HphTMnTt3+fLlvXv3Likpueeee+69995Zs2atXr26U6dOe++997/8y7/U72dUW1v7pz/9KameM3t+6n3/+98fPnz4vHnzFixY8NVXX23YsGH9+vXV1dVdu3bda6+9TjvttIYVas8991z6wwEAADQnL5IyXbt2HTZs2Lhx4+K0Wbx48Y033pipA9M8Nh3333//0KFDt3/+zjvv3PafEyZMaKiakRHDhg1rbmpGvYceemjx4sXbPvPEE0/06dNn+5YPPPDAtv/MeKgpu+6663bYYYdhw4YFQbDXXnv9+te/zki3Dz/88PDhw4MgOPnkkx9++OF169Y1anDPPffE72HSpEnvv/9+sE2ZmPjXoiEpc+ihh954443pZ9Bra2tvvPHG2267raCgoFu3bldeeWWTzR566KFly5Yl23nC8xMkc4qCIOjQocOIESMSzhJavHjxww8/nGy0AAAA4eX78qV6r7322oUXXpjCOoWUD0zz2LalsrLyzjvvvPfee6MOJF2bNm265JJLpk6d2twO0F988cV//dd/JdvtrFmzPvnkkyAISkpKvvOd76QcXmFh4cEHH1z/OH5S5u9//3v9Lkg77rhjkym8FLz++utXXXVVcxVYamtr77vvvtTugUydn6S88cYbF1988aZNm1pmOAAAID/lxUyZa665ZuzYscOGDdttt9169OjRqVOndu3alZeXr1ixYt68ec8991xzS05SPjDNY9u6urq6LVu2rFu37tNPP507d+7zzz+/atWqqIPKjIqKiptuuunxxx8/6qijRo4cudNOO3Xp0qW8vPyjjz564YUXnn322erq6hS6feSRR375y18GQXDaaaf94Q9/SC1Vt++++9bvb1VRUfHOO+/Eablly5a333575MiRQRCMHTu2YQpJml577bVTTjnlpJNOGjVqVP/+/UtLSysqKpYvXz537twnn3xyyZIlKfeckfPT4Pe///2MGTOGDRs2dOjQ3r17l5WVde3atbCwcNOmTcuXL//www9ffPHFhv22AAAAskd9KQAgZzVaodmoFF866zfTrOqXsvjvKH7jRjL4FpKKKqqBsne5W+ztxx83KekEqXQoDdL5DEb1LZoDcv4zmMEf1hmUvTvW8iUAAACACEjKAAAAAERAUgYAAAAgApIyAAAAABHIi92XAID81CbK8WZvoAwWc43fVYsV+2ydlUFbZ1TZ0zprcJIlOXB7u0VT1ko+7FGF0WI3v5kyAAAAABGQlAEAAACIgKQMAAAAQAQkZQAAAAAi0ObrNgEApCadYoHx6//F7zmdsrhJyd5AbaLnDNaGbJ21TlusnnRSFFXNMa3kvsogt2h4rbPQbyM58N1upgwAAABABCRlAAAAACIgKQMAAAAQAUkZAAAAgAi0isI2AAC5JJ3SttmrpJi9gVpnz62kgiNxKLnaMnwW4nATxpG9CrvpSCqqNnHzmykDAAAAEAFJGQAAAIAISMoAAAAAREBSBgAAACACbaDsDQBA26JyZGvQJuo75jmflJbhsxCeezKOVlL3N/fuZzNlAAAAACIgKQMAAAAQAUkZAAAAgAhIygAAAABEINdq5AAARE6pyNYg94pBsq18+5S5n2lbovqEtsVPipkyAAAAABGQlAEAAACIgKQMAAAAQAQkZQAAAAAiUBh1AAAAAEDuaFRwt8Xq/jYaqE3U/TVTBgAAACACkjIAAAAAEZCUAQAAAIiApAwAAABABNpA2RsAgLalxSoaEkebqO8IkIei+inZOn8umCkDAAAAEAFJGQAAAIAISMoAAAAAREBSBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABo7f5/KRDnUP335z0AAAAASUVORK5CYII=" alt="ONEBIT MAXI banner of white one-bit creatures on black">
+    <div class="fbrand">ONEBIT <span>MAXI</span></div>
+    <p>555 1-bit creatures on Bitcoin · by Syn (@0xkillers)<br>No roadmap. No promises. Just maxi. ₿</p>
+    <p><a class="btn" href="https://ord-dropz.xyz/marketplace/listing_1797815722635" target="_blank" rel="noopener">Mint on Ord Dropz →</a></p>
+  </div>
+</footer>
+
+<script>
+/* marquee */
+(function(){
+  var items = ["ONEBIT MAXI","555 SUPPLY","1-BIT","12,000 SATS","GENESIS #128,290,166","NO ROADMAP","NO PROMISES","JUST MAXI","₿"];
+  var half = items.map(function(t,i){return '<span class="'+(i%3===1?'o':'')+'">'+t+' ✦</span>'}).join("");
+  document.getElementById("mq").innerHTML = half + half;
+})();
+
+/* binary rain */
+(function(){
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var c = document.getElementById("rain"), x = c.getContext("2d"), cols, drops;
+  function size(){
+    c.width = innerWidth; c.height = innerHeight;
+    cols = Math.floor(c.width / 22);
+    drops = Array.from({length: cols}, function(){ return Math.random() * -60; });
+  }
+  size(); addEventListener("resize", size);
+  setInterval(function(){
+    x.fillStyle = "rgba(0,0,0,0.12)"; x.fillRect(0,0,c.width,c.height);
+    x.font = "16px monospace";
+    for (var i=0;i<cols;i++){
+      x.fillStyle = Math.random() < .06 ? "#f7931a" : "#ffffff";
+      x.fillText(Math.random() < .5 ? "0" : "1", i*22, drops[i]*22);
+      if (drops[i]*22 > c.height && Math.random() > .976) drops[i] = 0;
+      drops[i]++;
+    }
+  }, 66);
+})();
+
+/* reveal + counters + rarity bars */
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(!e.isIntersecting) return;
+    e.target.classList.add("on");
+    e.target.querySelectorAll("[data-count]").forEach(function(el){
+      var end = +el.dataset.count, t0 = performance.now();
+      (function tick(t){
+        var p = Math.min(1,(t-t0)/1100);
+        el.textContent = Math.round(end * (1-Math.pow(1-p,3))).toLocaleString("en-US");
+        if(p<1) requestAnimationFrame(tick);
+      })(t0);
+    });
+    e.target.querySelectorAll(".bar i").forEach(function(b){ b.style.width = b.dataset.w + "%"; });
+    io.unobserve(e.target);
+  });
+},{threshold:.12});
+document.querySelectorAll(".rv, .hero").forEach(function(el){ io.observe(el); });
+
+/* genesis gallery */
+var GENESIS = [
+  ["fa464dcbc50fe794e872fcf9ca6db2d3fa894d7553607ad97525d50b6e40a8e8i0", true],
+  ["e72c2c2413734a6d54b0ff4ff1af6348bf40272aa8afbc06f6c32e5157478be4i0", false],
+  ["7e11c15b89f8414747e733592b9172a7af1803215d8f87242d6237365cfa36a6i0", false],
+  ["d39e298450e95362f9ca3d662ce996ab34af8785d597afa85edad2ff9f59d3a0i0", false],
+  ["372e48eb7b8458a36e913666eae2202b536fd7889aa6e522d38ae17f5190517ai0", false],
+  ["54ed131a04d5f3e04290dd634b84827e4fde50e382a80cb9a213b94b91b5e15ei0", false],
+  ["b8151df89a040f2a6dbce25ffad1c95026f04d8e1360c4557b53b5769073a144i0", false],
+  ["d0495eaa5441c9640d3aca84e3ac1348864128d90ad38464ceb5d72e0c7a3d2fi0", false],
+  ["3b082a15bba6ebf4203160bd77843c08330849b3bf0e896949e575b9b98ee70ci0", false],
+  ["debb5d2bf26eec0686fa90dca613e1dd20cd1665540b7616cada9bf1803af305i0", false]
+];
+var grid = document.getElementById("grid10"), detail = document.getElementById("detail");
+function showGenesis(i){
+  var id = GENESIS[i][0], parent = GENESIS[i][1];
+  grid.querySelectorAll(".card").forEach(function(c,j){ c.classList.toggle("sel", j===i); });
+  detail.innerHTML =
+    '<img src="assets/genesis-'+(i+1)+'.png" alt="ONEBIT MAXI Genesis #'+(i+1)+' creature">' +
+    '<div><h3>Genesis #'+(i+1)+(parent?' <span style="color:var(--orange)">· The Parent</span>':'')+'</h3>' +
+    '<p style="color:var(--dim);margin:4px 0 0">Common · Genesis First 10'+(parent?' · inscription #128,290,166 — root of all 545 children':'')+'</p>' +
+    '<div class="id">Inscription ID<br>'+id+'</div>' +
+    '<button class="copy" id="copyBtn" type="button">Copy inscription ID</button></div>';
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var b = this;
+    function done(){ b.textContent = "Copied ✓"; setTimeout(function(){ b.textContent = "Copy inscription ID"; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(id).then(done, done);
+    else done();
+  });
+}
+GENESIS.forEach(function(g,i){
+  var b = document.createElement("button");
+  b.className = "card"; b.type = "button";
+  b.setAttribute("aria-label", "Inspect Genesis #"+(i+1));
+  b.innerHTML = '<img src="assets/genesis-'+(i+1)+'.png" alt="ONEBIT MAXI Genesis #'+(i+1)+'" loading="lazy">' +
+    '<div class="meta"><b>#'+(i+1)+'</b><small class="'+(g[1]?'parent-tag':'')+'">'+(g[1]?'★ Parent · #128,290,166':'Genesis First 10')+'</small></div>';
+  b.addEventListener("click", function(){ showGenesis(i); });
+  grid.appendChild(b);
+});
+showGenesis(0);
+
+/* rarity */
+var RARITY = [
+  ["Legendary","Flip-crown · the final fifteen",15,"legendary"],
+  ["Rare","Crown & halo variants",136,""],
+  ["Uncommon","Sparkle, frame, shift variants",268,""],
+  ["Common","Original & flip · incl. Genesis 10",136,""]
+];
+document.getElementById("rar").innerHTML = RARITY.map(function(r){
+  var pct = (r[2]/555*100);
+  return '<div class="rar-row '+r[3]+'"><div class="name">'+r[0]+'<small>'+r[1]+'</small></div>' +
+    '<div class="bar"><i data-w="'+Math.max(pct,3).toFixed(1)+'"></i></div>' +
+    '<div class="count">'+r[2]+'<small>'+pct.toFixed(1)+'% of 555</small></div></div>';
+}).join("");
+io.observe(document.getElementById("rarity"));
+
+/* fee calculator */
+var rate = document.getElementById("rate");
+function fmt(n){ return n.toLocaleString("en-US"); }
+function calc(){
+  var r = +rate.value, net = 1283 * r, total = 12000 + 330 + 3500 + net;
+  document.getElementById("rateLabel").textContent = r + " sat/vB";
+  document.getElementById("total").textContent = fmt(total);
+  document.getElementById("breakdown").textContent =
+    "12,000 price + 330 output + 3,500 platform + " + fmt(net) + " network fee = " + fmt(total) + " sats";
+}
+rate.addEventListener("input", calc); calc();
+</script>
+</body>
+</html>
